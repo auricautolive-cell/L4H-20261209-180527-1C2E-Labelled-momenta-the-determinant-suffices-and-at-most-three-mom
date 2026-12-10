@@ -24,6 +24,30 @@
           "value": "它表明三变量下界源于置换对称：带标号动量时一个连续变量就够了，且少于四个动量不携带手性。\n\n(i) 由行列式的乘性得出：$SO^+(1,3)$ 中的洛伦兹变换行列式为 1，宇称的行列式为 $-1$。若 $D(e)=0$，动量张成真子空间，通过反射论证得到在其上等于 $\\mathcal P$ 的洛伦兹映射，故 $e$ 非手性。(ii) 当 $k\\le3$，张成空间维数至多为 3，且非零时含类时向量。存在与该张成空间正交的类空向量，由反射构成的洛伦兹映射可在其上实现 $\\mathcal P$。"
         }
       },
+      "review": {
+        "boundary_cases": "$k=0$ (empty event) and zero momenta included; events on a single null ray included.",
+        "correspondence": {
+          "conclusion": "$D$ is a continuous Lorentz-invariant parity-odd variable with no zero on chiral labelled events; every event of at most three forward-causal momenta is achiral.",
+          "correspondence": "`detVar` is the determinant of the matrix whose columns are p, q, a, b. The Lean asserts that D is continuous, SO⁺(1,3)-invariant, parity odd, and nonzero at every labelled-chiral forward-causal event. This is exactly the claim that D is a sufficient single continuous variable when there is no permutation symmetry. The second conjunct, '∀ k ≤ 3, ∀ e : Fin k → ℝ⁴ forward-causal, ¬ labelledChiral e', is 'for at most three forward-causal momenta every event is achiral', including the empty and zero cases. The labelled chirality uses only Lorentz transformations, as the source specifies.",
+          "definitions": "Forward-causal: $x\\in V_+$ ($x^0\\ge0$, $x^2\\ge0$). With no permutation symmetry, $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting componentwise). $D(e)=\\det[p\\ q\\ a\\ b]$, the determinant of the $4\\times4$ matrix with the momenta as columns.",
+          "hypotheses": "Momenta forward-causal; no permutation symmetry.",
+          "reviewer": "site-review-mXWbLXWT0e3lIJmBaDdk2mQigsg_8kjR3Q977etZSgM",
+          "scope": "Original curated target direct-169780dd23e245ef94819964 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let momenta be forward-causal ($x\\in V_+$) and have no permutation symmetry, so $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting on each momentum). Let $D(e)=\\det[p\\ q\\ a\\ b]$ (momenta as columns). (i) $D$ is continuous, $D(\\Lambda e)=D(e)$ for $\\Lambda\\in SO^+(1,3)$, $D(\\mathcal Pe)=-D(e)$, and $D(e)\\ne0$ for every chiral $e\\in V_+^4$. So $D$ is a sufficient single continuous variable. (ii) For $k\\le3$ and every $e\\in V_+^k$ there is $\\Lambda\\in SO^+(1,3)$ with $\\Lambda e=\\mathcal Pe$; every such event is achiral."
+        },
+        "dependencies": "Multiplicativity of determinants; existence of a spacelike vector orthogonal to a ≤3-dimensional span containing a timelike vector; reflection arguments.",
+        "domains": "$e\\in(\\mathbb R^4)^4$ with all momenta in $V_+$; for the second part $e\\in(\\mathbb R^4)^k$, $k\\le3$, all momenta in $V_+$.",
+        "evidence": {
+          "audit_sha256": "86cfde4f12e7b2e26b0ceff4dec8be70bdf007bd34798daa9bf907504159cc5d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3c79144c67c829d58d9d566f3dc21e76785d98369e2a24d626f89929fceaad9"
+        },
+        "nonvacuity": "Chiral labelled events exist (e.g. $e_v$, whose determinant is nonzero); $V_+^k$ is nonempty.",
+        "preparer": "site-publication-44c5749dcae9ff9a99d2bf020f0811077c1f64f3",
+        "reviewer": "site-review-mXWbLXWT0e3lIJmBaDdk2mQigsg_8kjR3Q977etZSgM",
+        "source_sha256": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c",
+        "target_digest": "36423f71b4a1fa400721d497fa2e3a0033144d2cb659e15e4a2fb81794b2e19c"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "44c5749dcae9ff9a99d2bf020f0811077c1f64f3",
         "sha256": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36423f71b4a1fa400721d497fa2e3a0033144d2cb659e15e4a2fb81794b2e19c"
     }
   }
