@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let momenta be forward-causal ($x\\in V_+$) and have no permutation symmetry, so $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting on each momentum). Let $D(e)=\\det[p\\ q\\ a\\ b]$ (momenta as columns). (i) $D$ is continuous, $D(\\Lambda e)=D(e)$ for $\\Lambda\\in SO^+(1,3)$, $D(\\mathcal Pe)=-D(e)$, and $D(e)\\ne0$ for every chiral $e\\in V_+^4$. So $D$ is a sufficient single continuous variable. (ii) For $k\\le3$ and every $e\\in V_+^k$ there is $\\Lambda\\in SO^+(1,3)$ with $\\Lambda e=\\mathcal Pe$; every such event is achiral.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Matrix\n\n-- Source §1: Minkowski product x·y = x⁰y⁰ - x¹y¹ - x²y² - x³y³.\ndef mdot (x y : Fin 4 → ℝ) : ℝ :=\n  x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3\n\n-- Source §1: forward-causal cone V₊ = {x ∈ ℝ⁴ : x⁰ ≥ 0, x² ≥ 0}.\ndef Vplus (x : Fin 4 → ℝ) : Prop :=\n  0 ≤ x 0 ∧ 0 ≤ mdot x x\n\ndef eta : Matrix (Fin 4) (Fin 4) ℝ :=\n  Matrix.diagonal ![1, -1, -1, -1]\n\n-- SO⁺(1,3).\ndef SOplus : Set (Matrix (Fin 4) (Fin 4) ℝ) :=\n  {Λ | Λᵀ * eta * Λ = eta ∧ Λ.det = 1 ∧ 0 < Λ 0 0}\n\n-- Source §1: parity 𝒫x = (x⁰,-x¹,-x²,-x³).\ndef parity (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  fun μ => if μ = 0 then x μ else -x μ\n\ndef parityEv {m : ℕ} (e : Fin m → Fin 4 → ℝ) : Fin m → Fin 4 → ℝ :=\n  fun i => parity (e i)\n\n-- Labelled chirality (no permutation symmetry): Λ e ≠ 𝒫 e for every Λ ∈ SO⁺(1,3).\ndef labelledChiral {m : ℕ} (e : Fin m → Fin 4 → ℝ) : Prop :=\n  ∀ Λ ∈ SOplus, (fun i => Λ *ᵥ e i) ≠ parityEv e\n\n-- D(e) = det[p q a b]: the 4×4 matrix whose columns are the four momenta.\ndef detVar (e : Fin 4 → Fin 4 → ℝ) : ℝ :=\n  (Matrix.of fun μ i => e i μ).det\n\ndef wishpool_target_prop : Prop :=\n  -- D is continuous, Lorentz invariant, parity odd, and sufficient on V₊⁴\n  (Continuous detVar ∧\n    (∀ e : Fin 4 → Fin 4 → ℝ, ∀ Λ ∈ SOplus, detVar (fun i => Λ *ᵥ e i) = detVar e) ∧\n    (∀ e : Fin 4 → Fin 4 → ℝ, detVar (parityEv e) = -detVar e) ∧\n    (∀ e : Fin 4 → Fin 4 → ℝ, (∀ i, Vplus (e i)) → labelledChiral e → detVar e ≠ 0)) ∧\n  -- at most three forward-causal momenta: every event is achiral\n  (∀ k : ℕ, k ≤ 3 → ∀ e : Fin k → Fin 4 → ℝ, (∀ i, Vplus (e i)) → ¬ labelledChiral e)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-44c5749dcae9ff9a99d2bf020f0811077c1f64f3",
+  "reading": {
+    "en": {
+      "contribution": "(i) follows from multiplicativity of the determinant: Lorentz transformations in $SO^+(1,3)$ have determinant 1 and parity has determinant $-1$. If $D(e)=0$ the momenta span a proper subspace, and a reflection argument produces a Lorentz map equal to $\\mathcal P$ on them, so $e$ is achiral. (ii) For $k\\le3$ the span is at most 3-dimensional and contains a timelike vector when nonzero. A spacelike vector orthogonal to the span exists, and a Lorentz map built from reflections realises $\\mathcal P$ on it.",
+      "credit": "Haobo Ma and Wenlin Zhang.",
+      "motivation": "It shows the three-variable lower bound is caused by the permutation symmetry: with labelled momenta one continuous variable suffices, and fewer than four momenta carry no chirality.",
+      "statement": "Let momenta be forward-causal ($x\\in V_+$) and have no permutation symmetry, so $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting on each momentum). Let $D(e)=\\det[p\\ q\\ a\\ b]$ (momenta as columns). (i) $D$ is continuous, $D(\\Lambda e)=D(e)$ for $\\Lambda\\in SO^+(1,3)$, $D(\\mathcal Pe)=-D(e)$, and $D(e)\\ne0$ for every chiral $e\\in V_+^4$. So $D$ is a sufficient single continuous variable. (ii) For $k\\le3$ and every $e\\in V_+^k$ there is $\\Lambda\\in SO^+(1,3)$ with $\\Lambda e=\\mathcal Pe$; every such event is achiral.",
+      "title": "Labelled momenta: the determinant suffices, and at most three momenta are achiral"
+    },
+    "zh": {
+      "contribution": "(i) 由行列式的乘性得出：$SO^+(1,3)$ 中的洛伦兹变换行列式为 1，宇称的行列式为 $-1$。若 $D(e)=0$，动量张成真子空间，通过反射论证得到在其上等于 $\\mathcal P$ 的洛伦兹映射，故 $e$ 非手性。(ii) 当 $k\\le3$，张成空间维数至多为 3，且非零时含类时向量。存在与该张成空间正交的类空向量，由反射构成的洛伦兹映射可在其上实现 $\\mathcal P$。",
+      "credit": "Haobo Ma 与 Wenlin Zhang。",
+      "motivation": "它表明三变量下界源于置换对称：带标号动量时一个连续变量就够了，且少于四个动量不携带手性。",
+      "statement": "设动量均为前向因果的（$x\\in V_+$）且无置换对称，则 $e$ 为手性当且仅当对所有 $\\Lambda\\in SO^+(1,3)$（作用于每个动量）有 $\\Lambda e\\ne\\mathcal Pe$。令 $D(e)=\\det[p\\ q\\ a\\ b]$（动量为列）。(i) $D$ 连续，对 $\\Lambda\\in SO^+(1,3)$ 有 $D(\\Lambda e)=D(e)$，$D(\\mathcal Pe)=-D(e)$，且对 $V_+^4$ 中每个手性事件 $e$ 都有 $D(e)\\ne0$。因此 $D$ 是充分的单个连续变量。(ii) 对 $k\\le3$ 及每个 $e\\in V_+^k$，存在 $\\Lambda\\in SO^+(1,3)$ 使 $\\Lambda e=\\mathcal Pe$；这样的事件都是非手性的。",
+      "title": "带标号动量：行列式即为充分变量，且至多三个动量时皆非手性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180527-1C2E-Labelled-momenta-the-determinant-suffices-and-at-most-three-mom",
+  "review_scope": {
+    "boundary_cases": "$k=0$ (empty event) and zero momenta included; events on a single null ray included.",
+    "correspondence": {
+      "conclusion": "$D$ is a continuous Lorentz-invariant parity-odd variable with no zero on chiral labelled events; every event of at most three forward-causal momenta is achiral.",
+      "correspondence": "`detVar` is the determinant of the matrix whose columns are p, q, a, b. The Lean asserts that D is continuous, SO⁺(1,3)-invariant, parity odd, and nonzero at every labelled-chiral forward-causal event. This is exactly the claim that D is a sufficient single continuous variable when there is no permutation symmetry. The second conjunct, '∀ k ≤ 3, ∀ e : Fin k → ℝ⁴ forward-causal, ¬ labelledChiral e', is 'for at most three forward-causal momenta every event is achiral', including the empty and zero cases. The labelled chirality uses only Lorentz transformations, as the source specifies.",
+      "definitions": "Forward-causal: $x\\in V_+$ ($x^0\\ge0$, $x^2\\ge0$). With no permutation symmetry, $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting componentwise). $D(e)=\\det[p\\ q\\ a\\ b]$, the determinant of the $4\\times4$ matrix with the momenta as columns.",
+      "hypotheses": "Momenta forward-causal; no permutation symmetry.",
+      "reviewer": "site-review-mXWbLXWT0e3lIJmBaDdk2mQigsg_8kjR3Q977etZSgM",
+      "scope": "Original curated target direct-169780dd23e245ef94819964 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let momenta be forward-causal ($x\\in V_+$) and have no permutation symmetry, so $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting on each momentum). Let $D(e)=\\det[p\\ q\\ a\\ b]$ (momenta as columns). (i) $D$ is continuous, $D(\\Lambda e)=D(e)$ for $\\Lambda\\in SO^+(1,3)$, $D(\\mathcal Pe)=-D(e)$, and $D(e)\\ne0$ for every chiral $e\\in V_+^4$. So $D$ is a sufficient single continuous variable. (ii) For $k\\le3$ and every $e\\in V_+^k$ there is $\\Lambda\\in SO^+(1,3)$ with $\\Lambda e=\\mathcal Pe$; every such event is achiral."
+    },
+    "dependencies": "Multiplicativity of determinants; existence of a spacelike vector orthogonal to a ≤3-dimensional span containing a timelike vector; reflection arguments.",
+    "domains": "$e\\in(\\mathbb R^4)^4$ with all momenta in $V_+$; for the second part $e\\in(\\mathbb R^4)^k$, $k\\le3$, all momenta in $V_+$.",
+    "nonvacuity": "Chiral labelled events exist (e.g. $e_v$, whose determinant is nonzero); $V_+^k$ is nonempty.",
+    "preparer": "site-publication-44c5749dcae9ff9a99d2bf020f0811077c1f64f3",
+    "reviewer": "site-review-mXWbLXWT0e3lIJmBaDdk2mQigsg_8kjR3Q977etZSgM",
+    "source_sha256": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c",
+    "target_digest": "36423f71b4a1fa400721d497fa2e3a0033144d2cb659e15e4a2fb81794b2e19c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 12521..12726 sha256 2e3daef002fa2ce50005ac2ef8263d9f3c447591abceab74559112bfd205d64a",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23934999\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23935000\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 13900, \"sha256\": \"fe419ff0377c5d68996af0f957f3e5015754571831ca6b1a8ce9e99089ccd1a0\", \"url\": \"/api/v1/collected-papers/chiral-event-parity-minimality/files/source?version=2\"}, \"work\": \"chiral-event-parity-minimality\"}",
+    "revision": "44c5749dcae9ff9a99d2bf020f0811077c1f64f3",
+    "sha256": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c"
+  },
+  "source_digest": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c",
+  "sources": {
+    "README.md": {
+      "sha256": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n-- Source §1: Minkowski product x·y = x⁰y⁰ - x¹y¹ - x²y² - x³y³.\ndef mdot (x y : Fin 4 → ℝ) : ℝ :=\n  x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3\n\n-- Source §1: forward-causal cone V₊ = {x ∈ ℝ⁴ : x⁰ ≥ 0, x² ≥ 0}.\ndef Vplus (x : Fin 4 → ℝ) : Prop :=\n  0 ≤ x 0 ∧ 0 ≤ mdot x x\n\ndef eta : Matrix (Fin 4) (Fin 4) ℝ :=\n  Matrix.diagonal ![1, -1, -1, -1]\n\n-- SO⁺(1,3).\ndef SOplus : Set (Matrix (Fin 4) (Fin 4) ℝ) :=\n  {Λ | Λᵀ * eta * Λ = eta ∧ Λ.det = 1 ∧ 0 < Λ 0 0}\n\n-- Source §1: parity 𝒫x = (x⁰,-x¹,-x²,-x³).\ndef parity (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  fun μ => if μ = 0 then x μ else -x μ\n\ndef parityEv {m : ℕ} (e : Fin m → Fin 4 → ℝ) : Fin m → Fin 4 → ℝ :=\n  fun i => parity (e i)\n\n-- Labelled chirality (no permutation symmetry): Λ e ≠ 𝒫 e for every Λ ∈ SO⁺(1,3).\ndef labelledChiral {m : ℕ} (e : Fin m → Fin 4 → ℝ) : Prop :=\n  ∀ Λ ∈ SOplus, (fun i => Λ *ᵥ e i) ≠ parityEv e\n\n-- D(e) = det[p q a b]: the 4×4 matrix whose columns are the four momenta.\ndef detVar (e : Fin 4 → Fin 4 → ℝ) : ℝ :=\n  (Matrix.of fun μ i => e i μ).det\n\ndef wishpool_target_prop : Prop :=\n  -- D is continuous, Lorentz invariant, parity odd, and sufficient on V₊⁴\n  (Continuous detVar ∧\n    (∀ e : Fin 4 → Fin 4 → ℝ, ∀ Λ ∈ SOplus, detVar (fun i => Λ *ᵥ e i) = detVar e) ∧\n    (∀ e : Fin 4 → Fin 4 → ℝ, detVar (parityEv e) = -detVar e) ∧\n    (∀ e : Fin 4 → Fin 4 → ℝ, (∀ i, Vplus (e i)) → labelledChiral e → detVar e ≠ 0)) ∧\n  -- at most three forward-causal momenta: every event is achiral\n  (∀ k : ℕ, k ≤ 3 → ∀ e : Fin k → Fin 4 → ℝ, (∀ i, Vplus (e i)) → ¬ labelledChiral e)\n",
+    "state": "preparing",
+    "target_digest": "36423f71b4a1fa400721d497fa2e3a0033144d2cb659e15e4a2fb81794b2e19c"
+  },
+  "target_id": "proposition"
+}
