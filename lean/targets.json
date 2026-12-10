@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-180527-1C2E-Labelled-momenta-the-determinant-suffices-and-at-most-three-mom",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let momenta be forward-causal ($x\\in V_+$) and have no permutation symmetry, so $e$ is chiral iff $\\Lambda e\\ne\\mathcal Pe$ for all $\\Lambda\\in SO^+(1,3)$ (acting on each momentum). Let $D(e)=\\det[p\\ q\\ a\\ b]$ (momenta as columns). (i) $D$ is continuous, $D(\\Lambda e)=D(e)$ for $\\Lambda\\in SO^+(1,3)$, $D(\\mathcal Pe)=-D(e)$, and $D(e)\\ne0$ for every chiral $e\\in V_+^4$. So $D$ is a sufficient single continuous variable. (ii) For $k\\le3$ and every $e\\in V_+^k$ there is $\\Lambda\\in SO^+(1,3)$ with $\\Lambda e=\\mathcal Pe$; every such event is achiral.",
+          "title": "Labelled momenta: the determinant suffices, and at most three momenta are achiral",
+          "value": "It shows the three-variable lower bound is caused by the permutation symmetry: with labelled momenta one continuous variable suffices, and fewer than four momenta carry no chirality.\n\n(i) follows from multiplicativity of the determinant: Lorentz transformations in $SO^+(1,3)$ have determinant 1 and parity has determinant $-1$. If $D(e)=0$ the momenta span a proper subspace, and a reflection argument produces a Lorentz map equal to $\\mathcal P$ on them, so $e$ is achiral. (ii) For $k\\le3$ the span is at most 3-dimensional and contains a timelike vector when nonzero. A spacelike vector orthogonal to the span exists, and a Lorentz map built from reflections realises $\\mathcal P$ on it."
+        },
+        "zh": {
+          "statement": "设动量均为前向因果的（$x\\in V_+$）且无置换对称，则 $e$ 为手性当且仅当对所有 $\\Lambda\\in SO^+(1,3)$（作用于每个动量）有 $\\Lambda e\\ne\\mathcal Pe$。令 $D(e)=\\det[p\\ q\\ a\\ b]$（动量为列）。(i) $D$ 连续，对 $\\Lambda\\in SO^+(1,3)$ 有 $D(\\Lambda e)=D(e)$，$D(\\mathcal Pe)=-D(e)$，且对 $V_+^4$ 中每个手性事件 $e$ 都有 $D(e)\\ne0$。因此 $D$ 是充分的单个连续变量。(ii) 对 $k\\le3$ 及每个 $e\\in V_+^k$，存在 $\\Lambda\\in SO^+(1,3)$ 使 $\\Lambda e=\\mathcal Pe$；这样的事件都是非手性的。",
+          "title": "带标号动量：行列式即为充分变量，且至多三个动量时皆非手性",
+          "value": "它表明三变量下界源于置换对称：带标号动量时一个连续变量就够了，且少于四个动量不携带手性。\n\n(i) 由行列式的乘性得出：$SO^+(1,3)$ 中的洛伦兹变换行列式为 1，宇称的行列式为 $-1$。若 $D(e)=0$，动量张成真子空间，通过反射论证得到在其上等于 $\\mathcal P$ 的洛伦兹映射，故 $e$ 非手性。(ii) 当 $k\\le3$，张成空间维数至多为 3，且非零时含类时向量。存在与该张成空间正交的类空向量，由反射构成的洛伦兹映射可在其上实现 $\\mathcal P$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 12521..12726 sha256 2e3daef002fa2ce50005ac2ef8263d9f3c447591abceab74559112bfd205d64a",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23934999\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23935000\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 13900, \"sha256\": \"fe419ff0377c5d68996af0f957f3e5015754571831ca6b1a8ce9e99089ccd1a0\", \"url\": \"/api/v1/collected-papers/chiral-event-parity-minimality/files/source?version=2\"}, \"work\": \"chiral-event-parity-minimality\"}",
+        "revision": "44c5749dcae9ff9a99d2bf020f0811077c1f64f3",
+        "sha256": "7babd696e2d7d028eb7f8e745d1d76cc1551939cb5f941434c210dc355dd182c"
+      },
+      "state": "preparing",
+      "target_digest": "36423f71b4a1fa400721d497fa2e3a0033144d2cb659e15e4a2fb81794b2e19c"
+    }
+  }
 }
